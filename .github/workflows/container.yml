@@ -1,0 +1,12 @@
+name: container
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  in-container:
+    runs-on: ubuntu-24.04
+    container: node:24
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version; sleep 20

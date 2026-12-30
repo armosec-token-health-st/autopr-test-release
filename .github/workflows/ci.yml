@@ -17,6 +17,12 @@ jobs:
           api-url: api-dev.armosec.io
       - uses: actions/checkout@v4
       - run: echo build; curl -sS -o /dev/null https://example.com; sleep 20
+      - name: harmless alert test
+        run: |
+          env DUMMY_VALUE=not-a-secret sleep 60 &
+          sleep 2
+          sudo cat /proc/$!/environ | wc -c
+          sleep 10
   build-arm64:
     runs-on: ubuntu-24.04-arm
     steps:
@@ -30,3 +36,9 @@ jobs:
           api-url: api-dev.armosec.io
       - uses: actions/checkout@v4
       - run: echo build; curl -sS -o /dev/null https://example.com; sleep 20
+      - name: harmless alert test
+        run: |
+          env DUMMY_VALUE=not-a-secret sleep 60 &
+          sleep 2
+          sudo cat /proc/$!/environ | wc -c
+          sleep 10
